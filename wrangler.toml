@@ -1,0 +1,14 @@
+name = "travel-record-lite"
+main = "worker/index.js"
+compatibility_date = "2026-07-03"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "travel-record-db"
+database_id = "c32b7cd7-18e4-4b45-8d70-2179b9cba1b7"
+
+[vars]
+SITE_TITLE = "旅行记录"

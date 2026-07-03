@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旅行记录</title>
+  <style>
+    :root {
+      --bg: #f5efe7;
+      --bg-soft: #eef2f4;
+      --paper: rgba(255, 252, 247, 0.9);
+      --ink: #20313c;
+      --muted: #6d7b85;
+      --line: rgba(32, 49, 60, 0.1);
+      --line-strong: rgba(32, 49, 60, 0.16);
+      --shadow: 0 18px 42px rgba(32, 49, 60, 0.1);
+      --must: #c94848;
+      --suggest: #b88a13;
+      --assigned: #151515;
+      --optional: #3f8b5b;
+      --danger: #a24d33;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 16px 12px 26px;
+      font-family: "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.86), transparent 26%),
+        linear-gradient(160deg, var(--bg), #faf7f1 46%, var(--bg-soft));
+    }
+
+    .wrap {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: min(360px, 100%);
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .editor {
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 132px 108px 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .icon-btn {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .primary-btn {
+      border: 0;
+      background: #223948;
+      color: #fffaf4;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--ink);
+    }
+
+    .hint {
+      min-height: 16px;
+      margin: 7px 2px 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .table-card { overflow: hidden; }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .table colgroup col:nth-child(1) { width: 56px; }
+    .table colgroup col:nth-child(2) { width: 148px; }
+    .table colgroup col:nth-child(3) { width: auto; }
+    .table colgroup col:nth-child(4) { width: 74px; }
+
+    .table thead th {
+      padding: 10px 10px 9px;
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--muted);
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .table thead th:last-child { text-align: right; }
+    .table tbody tr + tr td { border-top: 1px solid var(--line); }
+    .table td {
+      padding: 10px 10px;
+      vertical-align: middle;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta {
+      display: grid;
+      gap: 4px;
+      justify-items: start;
+    }
+
+    .meta-line {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .carrier-pill {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .carrier-pill.is-all {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .level-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .level-dot.must { background: var(--must); }
+    .level-dot.suggest { background: var(--suggest); }
+    .level-dot.assigned { background: var(--assigned); }
+    .level-dot.optional { background: var(--optional); }
+
+    .item-text {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .dialog {
+      width: min(420px, calc(100% - 24px));
+      border: 0;
+      padding: 0;
+      border-radius: 24px;
+      background: rgba(255, 252, 247, 0.98);
+      box-shadow: 0 28px 80px rgba(28, 47, 60, 0.24);
+    }
+
+    .dialog-body { padding: 16px; }
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .dialog-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .empty {
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 720px) {
+      .editor-grid { grid-template-columns: 1fr; }
+      .table { table-layout: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back" href="index.html">返回首页</a>
+      <div class="toolbar-actions">
+        <button class="secondary-btn" id="filterButton" type="button">筛选</button>
+        <button class="secondary-btn" id="sortButton" type="button">排序</button>
+      </div>
+    </div>
+
+    <section class="card editor">
+      <div class="editor-grid">
+        <input id="carrierInput" type="text" placeholder="携带人，默认全员">
+        <select id="levelSelect">
+          <option value="must">必带</option>
+          <option value="suggest">建议带</option>
+          <option value="assigned">指定带</option>
+          <option value="optional">选择带</option>
+        </select>
+        <input id="itemInput" type="text" maxlength="80" placeholder="添加需要带的物品">
+        <button class="primary-btn" id="addButton" type="button">添加</button>
+      </div>
+      <div class="hint" id="hint">轻量版由 Cloudflare Worker + D1 提供数据。</div>
+    </section>
+
+    <section class="card table-card">
+      <table class="table">
+        <colgroup>
+          <col><col><col><col>
+        </colgroup>
+        <thead>
+          <tr>
+            <th>添加人</th>
+            <th>携带人 / 级别</th>
+            <th>物品名称</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="itemsBody"></tbody>
+      </table>
+      <div class="empty" id="emptyState" hidden>现在还没有记录。</div>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="editDialog">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2>编辑物品</h2>
+        <button class="icon-btn" id="closeEdit" type="button">×</button>
+      </div>
+      <div class="editor-grid">
+        <input id="editCarrierInput" type="text" placeholder="携带人">
+        <select id="editLevelSelect">
+          <option value="must">必带</option>
+          <option value="suggest">建议带</option>
+          <option value="assigned">指定带</option>
+          <option value="optional">选择带</option>
+        </select>
+        <input id="editItemInput" type="text" maxlength="80" placeholder="物品名称">
+        <button class="primary-btn" id="saveEdit" type="button">保存</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const API_BASE = "";
+    const profileKey = "travel-packing-profile";
+
+    const itemsBody = document.getElementById("itemsBody");
+    const emptyState = document.getElementById("emptyState");
+    const addButton = document.getElementById("addButton");
+    const itemInput = document.getElementById("itemInput");
+    const carrierInput = document.getElementById("carrierInput");
+    const levelSelect = document.getElementById("levelSelect");
+    const hint = document.getElementById("hint");
+    const editDialog = document.getElementById("editDialog");
+    const closeEdit = document.getElementById("closeEdit");
+    const editCarrierInput = document.getElementById("editCarrierInput");
+    const editLevelSelect = document.getElementById("editLevelSelect");
+    const editItemInput = document.getElementById("editItemInput");
+    const saveEdit = document.getElementById("saveEdit");
+
+    let items = [];
+    let editingId = "";
+
+    function readProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(profileKey)) || { name: "", avatar: "" };
+      } catch {
+        return { name: "", avatar: "" };
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderItems() {
+      emptyState.hidden = items.length > 0;
+      itemsBody.innerHTML = items.map((item) => {
+        const carrierClass = item.carrier === "全员" ? "carrier-pill is-all" : "carrier-pill";
+        return `
+          <tr>
+            <td>
+              <div class="avatar">${item.avatar ? `<img src="${item.avatar}" alt="${escapeHtml(item.name)}">` : ""}</div>
+            </td>
+            <td>
+              <div class="meta">
+                <div>${escapeHtml(item.name)}</div>
+                <div class="meta-line">
+                  <span class="${carrierClass}">${escapeHtml(item.carrier || "全员")}</span>
+                  <span class="level-dot ${escapeHtml(item.level)}"></span>
+                </div>
+              </div>
+            </td>
+            <td><div class="item-text">${escapeHtml(item.text)}</div></td>
+            <td>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-action="edit" data-id="${item.id}">✎</button>
+                <button class="icon-btn" type="button" data-action="delete" data-id="${item.id}">🗑</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadItems() {
+      hint.textContent = "正在读取清单...";
+      try {
+        const response = await fetch(`${API_BASE}/api/items`, { cache: "no-store" });
+        if (!response.ok) throw new Error("load failed");
+        items = await response.json();
+        renderItems();
+        hint.textContent = "已连接 Cloudflare Worker + D1。";
+      } catch (error) {
+        hint.textContent = "清单读取失败，请检查 Worker 与 D1。";
+      }
+    }
+
+    async function addItem() {
+      const profile = readProfile();
+      if (!profile.name || !profile.avatar) {
+        hint.textContent = "请先在首页保存用户名和头像。";
+        return;
+      }
+
+      const text = itemInput.value.trim();
+      if (!text) {
+        hint.textContent = "先输入一个物品。";
+        return;
+      }
+
+      addButton.disabled = true;
+      try {
+        const response = await fetch(`${API_BASE}/api/items`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            name: profile.name,
+            avatar: profile.avatar,
+            text,
+            level: levelSelect.value,
+            carrier: carrierInput.value.trim() || "全员",
+          }),
+        });
+        if (!response.ok) throw new Error("create failed");
+        itemInput.value = "";
+        carrierInput.value = "";
+        await loadItems();
+      } catch (error) {
+        hint.textContent = "添加失败，请检查 Worker。";
+      } finally {
+        addButton.disabled = false;
+      }
+    }
+
+    function openEdit(item) {
+      editingId = item.id;
+      editCarrierInput.value = item.carrier || "全员";
+      editLevelSelect.value = item.level || "optional";
+      editItemInput.value = item.text || "";
+      editDialog.showModal();
+    }
+
+    async function saveEditing() {
+      if (!editingId) return;
+      try {
+        const response = await fetch(`${API_BASE}/api/items/${editingId}`, {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            text: editItemInput.value.trim(),
+            level: editLevelSelect.value,
+            carrier: editCarrierInput.value.trim() || "全员",
+          }),
+        });
+        if (!response.ok) throw new Error("update failed");
+        editDialog.close();
+        editingId = "";
+        await loadItems();
+      } catch (error) {
+        hint.textContent = "编辑失败，请检查 Worker。";
+      }
+    }
+
+    async function deleteItem(id) {
+      try {
+        const response = await fetch(`${API_BASE}/api/items/${id}`, { method: "DELETE" });
+        if (!response.ok) throw new Error("delete failed");
+        await loadItems();
+      } catch (error) {
+        hint.textContent = "删除失败，请检查 Worker。";
+      }
+    }
+
+    itemsBody.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const item = items.find((entry) => entry.id === button.dataset.id);
+      if (!item) return;
+
+      if (button.dataset.action === "edit") openEdit(item);
+      if (button.dataset.action === "delete") deleteItem(item.id);
+    });
+
+    addButton.addEventListener("click", addItem);
+    closeEdit.addEventListener("click", () => editDialog.close());
+    saveEdit.addEventListener("click", saveEditing);
+
+    loadItems();
+  </script>
+</body>
+</html>

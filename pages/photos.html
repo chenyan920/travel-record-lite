@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美照分享</title>
+  <style>
+    :root {
+      --bg: #f7f1ea;
+      --ink: #221d1a;
+      --muted: #756a63;
+      --line: rgba(34, 29, 26, 0.1);
+      --card: rgba(255, 252, 248, 0.88);
+      --shadow: 0 20px 50px rgba(34, 29, 26, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.88), transparent 20%),
+        linear-gradient(160deg, #f9f3eb 0%, #f3ece4 48%, #efe7de 100%);
+    }
+
+    .page {
+      width: min(880px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 20px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: 0.04em;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <a class="back" href="index.html">返回首页</a>
+      <h1>美照分享</h1>
+    </div>
+
+    <section class="card">
+      云端轻量版暂不包含图片相册功能。
+      当前版本只保留：
+      首页、需要带什么、攻略计划。
+    </section>
+  </main>
+</body>
+</html>

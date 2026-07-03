@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS items (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  avatar TEXT NOT NULL,
+  text TEXT NOT NULL,
+  level TEXT NOT NULL DEFAULT 'optional',
+  carrier TEXT NOT NULL DEFAULT '全员',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_items_created_at ON items(created_at DESC);
