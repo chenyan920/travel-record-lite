@@ -126,6 +126,15 @@ async function deleteItem(env, id) {
   return withCors(json({ ok: true }));
 }
 
+async function serveStatic(request, env) {
+  const url = new URL(request.url);
+  let pathname = url.pathname;
+  if (pathname === "/") {
+    pathname = "/index.html";
+  }
+  return env.ASSETS.fetch(new Request(new URL(pathname, url.origin), request));
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -147,6 +156,6 @@ export default {
       return deleteItem(env, url.pathname.slice("/api/items/".length));
     }
 
-    return withCors(json({ error: "not found" }, { status: 404 }));
+    return serveStatic(request, env);
   },
 };

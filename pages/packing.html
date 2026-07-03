@@ -15,10 +15,9 @@
       --line-strong: rgba(32, 49, 60, 0.16);
       --shadow: 0 18px 42px rgba(32, 49, 60, 0.1);
       --must: #c94848;
-      --suggest: #b88a13;
+      --suggest: #b67d1f;
       --assigned: #151515;
       --optional: #3f8b5b;
-      --danger: #a24d33;
     }
 
     * { box-sizing: border-box; }
@@ -160,6 +159,7 @@
 
     .table thead th:last-child { text-align: right; }
     .table tbody tr + tr td { border-top: 1px solid var(--line); }
+
     .table td {
       padding: 10px 10px;
       vertical-align: middle;
@@ -251,6 +251,7 @@
     }
 
     .dialog-body { padding: 16px; }
+
     .dialog-head {
       display: flex;
       justify-content: space-between;
@@ -417,7 +418,7 @@
         renderItems();
         hint.textContent = "已连接 Cloudflare Worker + D1。";
       } catch (error) {
-        hint.textContent = "清单读取失败，请检查 Worker 与 D1。";
+        hint.textContent = "清单读取失败，请检查 Worker 和 D1。";
       }
     }
 
